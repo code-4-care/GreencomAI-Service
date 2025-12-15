@@ -20,6 +20,4 @@ class AzureOpenAIClient:
             messages=messages        )
         return response.choices[0].message.content
 
-client = AzureOpenAIClient()
-result = client.chat_single("Bonjour, peux-tu me résumer ce document ?")
-print(result)
+
