@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+azure-ai-vision-imageanalysis
+azure-ai-formrecognizer
+azure-ai-ml
+azure-storage-blob
+azure-cosmos
+python-dotenv
+pytest
+httpx
+azure-ai-openai
+azure-core
+openai
