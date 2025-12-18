@@ -4,7 +4,7 @@ from app.models.CloudEmissionsAnalysis import CloudEmissionsAnalysis
 from app.services.recommendation_cloud_service import RecommendationCloudService
 import logging
 
-# Configure logging
+
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
