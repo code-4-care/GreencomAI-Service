@@ -16,6 +16,7 @@ class TotalEmissions(BaseModel):
 
 class BreakdownItem(BaseModel):
 
+
     service: str = Field(..., description="Cloud service name (e.g., AmazonEC2)")
     region: str = Field(..., description="Cloud region (e.g., us-east-1)")
     emissions: float = Field(..., description="Emissions amount for this item")
