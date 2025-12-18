@@ -20,7 +20,3 @@ class AzureOpenAIClient:
             messages=messages        )
         return response.choices[0].message.content
 
-client = AzureOpenAIClient()
-print(client.chat_single("hey what is spring security"))
-
-

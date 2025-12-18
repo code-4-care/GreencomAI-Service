@@ -7,18 +7,13 @@ from app.models.CloudEmissionsRequest import CloudEmissionsRequest
 from app.models.CloudEmissionsAnalysis import CloudEmissionsAnalysis
 from app.integrations.azure_openai import AzureOpenAIClient
 
-# Configure logging
 logger = logging.getLogger(__name__)
 
 class RecommendationCloudService:
-    """
-    Service to generate cloud emissions recommendations using AI.
-    """
+
 
     def __init__(self):
-        """
-        Initialize the service with the Azure OpenAI client.
-        """
+
         try:
             self.openai_client = AzureOpenAIClient()
         except Exception as e:
@@ -26,31 +21,16 @@ class RecommendationCloudService:
             raise
 
     def generate_recommendations(self, request: CloudEmissionsRequest) -> CloudEmissionsAnalysis:
-        """
-        Generates recommendations based on the provided cloud emissions request.
 
-        Args:
-            request (CloudEmissionsRequest): The input request containing emissions data.
-
-        Returns:
-            CloudEmissionsAnalysis: The analysis result with recommendations.
-
-        Raises:
-            ValueError: If the AI response is invalid or cannot be parsed.
-            RuntimeError: If the AI service fails.
-        """
         try:
-            # 1. Construct the prompt
             prompt = self._construct_prompt(request)
 
-            # 2. Call AI Service
             logger.info(f"Sending request {request.requestId} to AI service.")
             response_text = self.openai_client.chat_single(prompt)
 
             if not response_text:
                 raise RuntimeError("Received empty response from AI service.")
 
-            # 3. Parse Response
             return self._parse_response(response_text)
 
         except Exception as e:
@@ -58,9 +38,7 @@ class RecommendationCloudService:
             raise
 
     def _construct_prompt(self, request: CloudEmissionsRequest) -> str:
-        """
-        Constructs the AI prompt from the request model.
-        """
+
         request_json = request.model_dump_json(indent=2)
         
         return f"""
@@ -100,11 +78,8 @@ You must return ONLY a valid JSON object matching the following structure. Do no
 """
 
     def _parse_response(self, response_text: str) -> CloudEmissionsAnalysis:
-        """
-        Parses the AI response string into a CloudEmissionsAnalysis object.
-        """
+
         try:
-            # Clean up potential markdown formatting if present
             clean_text = response_text.strip()
             if clean_text.startswith("```json"):
                 clean_text = clean_text[7:]
@@ -115,10 +90,8 @@ You must return ONLY a valid JSON object matching the following structure. Do no
             
             clean_text = clean_text.strip()
 
-            # Parse JSON
             data = json.loads(clean_text)
             
-            # Validate with Pydantic
             analysis = CloudEmissionsAnalysis(**data)
             return analysis
 
