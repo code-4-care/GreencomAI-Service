@@ -4,6 +4,10 @@ from app.models.CloudEmissionsAnalysis import CloudEmissionsAnalysis
 from app.services.recommendation_cloud_service import RecommendationCloudService
 import logging
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> c52b0beb311c78ee94b370ce62fd18a7f399bde2
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
