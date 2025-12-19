@@ -31,7 +31,6 @@ class GreenChatbotService:
             raise RuntimeError("Chatbot service unavailable due to configuration error.") from e
 
     def ask_question(self, user_question: str) -> str:
-
         if not user_question or not user_question.strip():
             logger.warning("Received empty question for chatbot.")
             raise ValueError("Question cannot be empty.")
