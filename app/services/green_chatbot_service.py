@@ -21,7 +21,6 @@ Adhere to the following strict rules:
 
 Answer the following user question based strictly on these rules.
 """
-
 class GreenChatbotService:
 
     def __init__(self):
