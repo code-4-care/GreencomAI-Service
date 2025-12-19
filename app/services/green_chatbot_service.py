@@ -34,7 +34,6 @@ class GreenChatbotService:
         if not user_question or not user_question.strip():
             logger.warning("Received empty question for chatbot.")
             raise ValueError("Question cannot be empty.")
-
         try:
             combined_prompt = f"{CO2_SYSTEM_PROMPT}\n\nUser Question:\n{user_question}"
 
