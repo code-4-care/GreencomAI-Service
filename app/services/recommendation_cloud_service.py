@@ -51,6 +51,7 @@ Your task is to:
 1. Analyze the emissions drivers (services, regions, usage types).
 2. Identify inefficiencies (e.g., legacy instance types, unoptimized storage, idle resources).
 3. Generate specific recommendations with estimated impacts.
+4 . return response in french language
 
 Output Format:
 You must return ONLY a valid JSON object matching the following structure. Do not include markdown formatting (like ```json), explanations, or extra text outside the JSON.
